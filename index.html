@@ -1,0 +1,306 @@
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You, My Love</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&amp;family=Montserrat:wght@300;400;600&amp;display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-glow: #ff0055;
+            --secondary-glow: #ff66b2;
+            --bg-dark: #0f0213;
+            --text-light: #ffffff;
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at center, #2a0823 0%, var(--bg-dark) 100%);
+            font-family: 'Montserrat', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            color: var(--text-light);
+        }
+
+        /* --- Ambient Background --- */
+        .ambient-light { position: absolute; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+        .light-orb {
+            position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.5;
+            animation: floatOrb 12s infinite alternate ease-in-out;
+        }
+        .orb-1 { top: -15%; left: -15%; width: 600px; height: 600px; background: var(--primary-glow); }
+        .orb-2 { bottom: -15%; right: -15%; width: 500px; height: 500px; background: #6600ff; animation-delay: -5s; }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(60px, 60px) scale(1.1); }
+        }
+
+        /* --- The Glass Card --- */
+        .proposal-card {
+            position: relative; z-index: 10;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px);
+            border: 1px solid var(--glass-border);
+            padding: 3.5rem 2.5rem; border-radius: 24px;
+            text-align: center; 
+            max-width: 500px; width: 90%; 
+            min-height: 450px;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6), 0 0 30px rgba(255, 0, 85, 0.15);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* --- Typography (The "Textile") --- */
+        h1 {
+            font-family: 'Dancing Script', cursive; 
+            font-size: 3.2rem; 
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, #fff, #ffb3d9);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            text-shadow: 0 4px 15px rgba(255, 0, 85, 0.3);
+            line-height: 1.5;
+        }
+
+        .message { 
+            font-size: 1.15rem; 
+            line-height: 1.7; 
+            margin-bottom: 2rem; 
+            color: #f0f0f0; 
+            font-weight: 400; 
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            letter-spacing: 0.3px;
+        }
+
+        .promise-text { 
+            font-size: 1.35rem; 
+            font-weight: 300;
+            font-style: italic; 
+            color: #ffcce6; 
+            margin-bottom: 2rem; 
+            line-height: 1.6;
+            text-shadow: 0 0 10px rgba(255, 102, 178, 0.4);
+        }
+
+        /* --- Cute GIF Styling --- */
+        .cute-gif {
+            width: 180px;
+            height: auto;
+            border-radius: 15px;
+            margin: 10px auto 20px auto;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3), 0 0 15px rgba(255, 0, 85, 0.4);
+            display: block;
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+
+        /* --- Buttons --- */
+        .btn {
+            padding: 1rem 3.5rem; 
+            font-size: 1.1rem; 
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600; 
+            color: white;
+            background: linear-gradient(135deg, var(--primary-glow), #d6004c);
+            border: none; border-radius: 50px; cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 5px 20px rgba(255, 0, 85, 0.4);
+            outline: none;
+            letter-spacing: 1px;
+        }
+        .btn:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 10px 30px rgba(255, 0, 85, 0.6); }
+        .btn:active { transform: translateY(1px); }
+        
+        .btn-ghost {
+            background: rgba(255,255,255,0.05); 
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: none;
+            padding: 1rem 2rem;
+        }
+        .btn-ghost:hover { background: rgba(255,255,255,0.1); }
+
+        /* --- Step Transitions --- */
+        .step { display: none; animation: fadeIn 0.8s ease forwards; width: 100%; }
+        .step.active { display: block; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Particles --- */
+        .floating-heart {
+            position: absolute; color: var(--primary-glow); opacity: 0; pointer-events: none;
+            animation: floatUp ease-in infinite; z-index: 5; text-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0.5) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) scale(1.5) rotate(360deg); opacity: 0; }
+        }
+        
+        .burst-particle { position: absolute; pointer-events: none; z-index: 100; border-radius: 50%; }
+
+    </style>
+</head>
+<body>
+
+    <div class="ambient-light">
+        <div class="light-orb orb-1"></div>
+        <div class="light-orb orb-2"></div>
+    </div>
+
+    <div class="proposal-card">
+        
+        <div id="step-1" class="step active">
+            <h1>Hey... ✨</h1>
+            <div class="message">
+                In a chaotic world, you are my only peace.<br>
+                And today, I have a little confession to make.
+            </div>
+            <button class="btn" onclick="nextStep(1, 2)">Tell Me...</button>
+        </div>
+
+        <div id="step-2" class="step">
+            <h1>It Started Quietly... </h1>
+            <div class="message">
+              Before you, the days were just days.<br>
+                The world was black and white.<br>
+                I was just existing .
+            </div>
+            <button class="btn" onclick="nextStep(2, 'p1')">And then?</button>
+        </div>
+
+        <div id="step-p1" class="step">
+            <h1>Then You Walked In 🌸</h1>
+            <div class="promise-text">
+                Suddenly, everything had color.<br>
+                Your laugh became my favorite song.<br>
+                Your eyes became my favorite view.
+            </div>
+            <button class="btn" onclick="nextStep('p1', 'p2')">Continue...✨</button>
+        </div>
+
+        <div id="step-p2" class="step">
+            <h1>Before I ask... 🌙</h1>
+            <div class="promise-text">
+                "I promise to listen to you, to respect you, and to never stop trying to make you laugh."
+            </div>
+            <button class="btn" onclick="nextStep('p2', 'p3')">Hmm... 💖</button>
+        </div>
+
+        <div id="step-p3" class="step">
+            <h1> Promise 🤞</h1>
+            <div class="promise-text">
+                "I promise to love who you are today 🥺, and who you will become tomorrow. Forever.💓"
+            </div>
+            <button class="btn" onclick="nextStep('p3', 'final')">So I have to ask...</button>
+        </div>
+
+        <div id="step-final" class="step">
+            <h1>Will You Be Mine? 🌹</h1>
+            <div class="message">
+                I don't want a future without you in it.<br>
+                Be my partner 🥺, My Love 💞, My Forever 💝.
+            </div>
+            <div style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
+                <button class="btn" onclick="acceptProposal()">YES! Forever! ❤️</button>
+                <button id="no-btn" class="btn btn-ghost" onclick="moveNo()">No</button>
+            </div>
+        </div>
+
+        <div id="step-success" class="step">
+            <h1>My Love. ❤️💍</h1>
+            
+            <img src="https://media.tenor.com/RGsJYjA5gOsAAAAi/peach-goma.gif" alt="Cute Hug" class="cute-gif">
+            
+            <div class="message" style="margin-bottom: 0;">
+                My heart is yours.<br>
+                It always has been. ❤️
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // --- PROCODER LOGIC ENGINE ---
+
+        // 1. Navigation Logic
+        function nextStep(current, next) {
+            document.getElementById(`step-${current}`).classList.remove('active');
+            
+            // Add a tiny delay for smooth feel
+            setTimeout(() => {
+                document.getElementById(`step-${next}`).classList.add('active');
+            }, 100);
+        }
+
+        // 2. The "No" Button Trick (It runs away or turns into Yes)
+        function moveNo() {
+            const btn = document.getElementById('no-btn');
+            btn.innerHTML = "Yes 🥺";
+            btn.onclick = acceptProposal; 
+            btn.style.background = "linear-gradient(135deg, var(--primary-glow), #d6004c)";
+            btn.style.border = "none";
+            btn.classList.remove('btn-ghost');
+        }
+
+        // 3. The Big Finish
+        function acceptProposal() {
+            document.getElementById('step-final').classList.remove('active');
+            document.getElementById('step-success').classList.add('active');
+            
+            // Trigger Massive Particle Burst
+            fireMassiveBurst();
+            
+            // Intensify hearts
+            setInterval(createHeart, 150); 
+        }
+
+        // --- PARTICLE SYSTEM ---
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            heart.innerHTML = '❤';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+            heart.style.animationDuration = Math.random() * 5 + 5 + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 10000);
+        }
+        
+        // Start background hearts gently
+        setInterval(createHeart, 600);
+
+        function fireMassiveBurst() {
+            const colors = ['#ff0055', '#ff66b2', '#ffffff', '#ffd700'];
+            for(let i=0; i<150; i++) {
+                let p = document.createElement('div');
+                p.className = 'burst-particle';
+                p.style.left = '50%';
+                p.style.top = '50%';
+                p.style.width = (Math.random() * 10 + 4) + 'px';
+                p.style.height = p.style.width;
+                p.style.backgroundColor = colors[Math.floor(Math.random()*colors.length)];
+                document.body.appendChild(p);
+                
+                let angle = Math.random() * Math.PI * 2;
+                let velocity = Math.random() * 500 + 100;
+                
+                p.animate([
+                    { transform: 'translate(-50%, -50%) scale(0)', opacity: 1 },
+                    { transform: `translate(${Math.cos(angle)*velocity}px, ${Math.sin(angle)*velocity}px) scale(0)`, opacity: 0 }
+                ], {
+                    duration: 1500 + Math.random() * 1000,
+                    easing: 'cubic-bezier(0, .9, .57, 1)'
+                });
+                setTimeout(() => p.remove(), 2500);
+            }
+        }
+    </script>
+
+<div class="floating-heart" style="left: 23.4627vw; font-size: 15.2799px; animation-duration: 6.52807s;">❤</div><div class="floating-heart" style="left: 60.2782vw; font-size: 10.4685px; animation-duration: 5.34978s;">❤</div><div class="floating-heart" style="left: 9.98073vw; font-size: 13.0677px; animation-duration: 7.18589s;">❤</div><div class="floating-heart" style="left: 4.52783vw; font-size: 29.2554px; animation-duration: 9.82172s;">❤</div><div class="floating-heart" style="left: 67.1517vw; font-size: 10.8862px; animation-duration: 9.30869s;">❤</div><div class="floating-heart" style="left: 9.04209vw; font-size: 23.8677px; animation-duration: 5.37738s;">❤</div><div class="floating-heart" style="left: 20.2391vw; font-size: 20.071px; animation-duration: 5.27679s;">❤</div><div class="floating-heart" style="left: 17.976vw; font-size: 11.0152px; animation-duration: 7.75497s;">❤</div><div class="floating-heart" style="left: 28.6333vw; font-size: 13.39px; animation-duration: 7.11785s;">❤</div><div class="floating-heart" style="left: 65.5096vw; font-size: 12.8534px; animation-duration: 5.82288s;">❤</div><div class="floating-heart" style="left: 1.88048vw; font-size: 27.5343px; animation-duration: 5.91365s;">❤</div><div class="floating-heart" style="left: 5.01992vw; font-size: 19.014px; animation-duration: 8.26766s;">❤</div><div class="floating-heart" style="left: 56.3964vw; font-size: 25.0765px; animation-duration: 6.95786s;">❤</div><div class="floating-heart" style="left: 20.8744vw; font-size: 21.2445px; animation-duration: 9.55543s;">❤</div><div class="floating-heart" style="left: 55.5513vw; font-size: 14.6599px; animation-duration: 6.92591s;">❤</div><div class="floating-heart" style="left: 88.322vw; font-size: 27.4467px; animation-duration: 8.95489s;">❤</div><div class="floating-heart" style="left: 31.1842vw; font-size: 18.3645px; animation-duration: 9.74131s;">❤</div></body></html>
